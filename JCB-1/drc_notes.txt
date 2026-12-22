@@ -1,0 +1,3 @@
+drc.rpt was made without the 8 mm and 4 mm creepage rules, which are very slow on the whole board.
+Those rules were run separately on 2026-12-22 on the part of the board from x = 90 mm (all isolated copper starts at x = 103.5 mm): 0 creepage errors.
+A DRC inside KiCad runs everything together and can take many minutes.

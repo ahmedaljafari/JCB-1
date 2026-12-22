@@ -1,0 +1,444 @@
+(kicad_symbol_lib
+  (version 20231120)
+  (generator "jcb_gen")
+  (symbol "DRV8353RS"
+    (pin_names (offset 1.016))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 44.45 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "DRV8353RS"
+      (at 0 -44.45 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DFN_QFN:Texas_RGZ0048A_VQFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm_ThermalVias"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv8353.pdf"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "DRV8353RS (JCB-1 custom symbol)"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "DRV8353RS_0_1"
+      (rectangle
+        (start -10.16 43.18)
+        (end 10.16 -43.18)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "DRV8353RS_1_1"
+      (pin power_in line
+        (at -12.7 40.64 0)
+        (length 2.54)
+        (name "VM" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 38.1 0)
+        (length 2.54)
+        (name "VDRAIN" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 35.56 0)
+        (length 2.54)
+        (name "VIN" (effects (font (size 1.27 1.27))))
+        (number "43" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 30.48 0)
+        (length 2.54)
+        (name "INHA" (effects (font (size 1.27 1.27))))
+        (number "34" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 27.94 0)
+        (length 2.54)
+        (name "INLA" (effects (font (size 1.27 1.27))))
+        (number "35" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 25.4 0)
+        (length 2.54)
+        (name "INHB" (effects (font (size 1.27 1.27))))
+        (number "36" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 22.86 0)
+        (length 2.54)
+        (name "INLB" (effects (font (size 1.27 1.27))))
+        (number "37" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 20.32 0)
+        (length 2.54)
+        (name "INHC" (effects (font (size 1.27 1.27))))
+        (number "38" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 17.78 0)
+        (length 2.54)
+        (name "INLC" (effects (font (size 1.27 1.27))))
+        (number "39" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 12.7 0)
+        (length 2.54)
+        (name "ENABLE" (effects (font (size 1.27 1.27))))
+        (number "33" (effects (font (size 1.27 1.27)))))
+      (pin open_collector line
+        (at -12.7 10.16 0)
+        (length 2.54)
+        (name "nFAULT" (effects (font (size 1.27 1.27))))
+        (number "28" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 5.08 0)
+        (length 2.54)
+        (name "nSCS" (effects (font (size 1.27 1.27))))
+        (number "32" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "SCLK" (effects (font (size 1.27 1.27))))
+        (number "31" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 0 0)
+        (length 2.54)
+        (name "SDI" (effects (font (size 1.27 1.27))))
+        (number "30" (effects (font (size 1.27 1.27)))))
+      (pin open_collector line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "SDO" (effects (font (size 1.27 1.27))))
+        (number "29" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -7.62 0)
+        (length 2.54)
+        (name "VREF" (effects (font (size 1.27 1.27))))
+        (number "26" (effects (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at -12.7 -10.16 0)
+        (length 2.54)
+        (name "DVDD" (effects (font (size 1.27 1.27))))
+        (number "40" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 -15.24 0)
+        (length 2.54)
+        (name "RT/SD" (effects (font (size 1.27 1.27))))
+        (number "47" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 -17.78 0)
+        (length 2.54)
+        (name "RCL" (effects (font (size 1.27 1.27))))
+        (number "46" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 -20.32 0)
+        (length 2.54)
+        (name "FB" (effects (font (size 1.27 1.27))))
+        (number "48" (effects (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at -12.7 -22.86 0)
+        (length 2.54)
+        (name "VCC" (effects (font (size 1.27 1.27))))
+        (number "44" (effects (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -12.7 -25.4 0)
+        (length 2.54)
+        (name "BST" (effects (font (size 1.27 1.27))))
+        (number "45" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at -12.7 -27.94 0)
+        (length 2.54)
+        (name "SW" (effects (font (size 1.27 1.27))))
+        (number "42" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -33.02 0)
+        (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -35.56 0)
+        (length 2.54)
+        (name "AGND" (effects (font (size 1.27 1.27))))
+        (number "27" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -38.1 0)
+        (length 2.54)
+        (name "DGND" (effects (font (size 1.27 1.27))))
+        (number "41" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -40.64 0)
+        (length 2.54)
+        (name "PAD" (effects (font (size 1.27 1.27))))
+        (number "49" (effects (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at 12.7 40.64 180)
+        (length 2.54)
+        (name "VCP" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 12.7 38.1 180)
+        (length 2.54)
+        (name "CPH" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 12.7 35.56 180)
+        (length 2.54)
+        (name "CPL" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at 12.7 33.02 180)
+        (length 2.54)
+        (name "VGLS" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 27.94 180)
+        (length 2.54)
+        (name "GHA" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 25.4 180)
+        (length 2.54)
+        (name "SHA" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 22.86 180)
+        (length 2.54)
+        (name "GLA" (effects (font (size 1.27 1.27))))
+        (number "10" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 20.32 180)
+        (length 2.54)
+        (name "SPA" (effects (font (size 1.27 1.27))))
+        (number "11" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 17.78 180)
+        (length 2.54)
+        (name "SNA" (effects (font (size 1.27 1.27))))
+        (number "12" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 15.24 180)
+        (length 2.54)
+        (name "SOA" (effects (font (size 1.27 1.27))))
+        (number "25" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 10.16 180)
+        (length 2.54)
+        (name "GHB" (effects (font (size 1.27 1.27))))
+        (number "17" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 7.62 180)
+        (length 2.54)
+        (name "SHB" (effects (font (size 1.27 1.27))))
+        (number "16" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 5.08 180)
+        (length 2.54)
+        (name "GLB" (effects (font (size 1.27 1.27))))
+        (number "15" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 2.54 180)
+        (length 2.54)
+        (name "SPB" (effects (font (size 1.27 1.27))))
+        (number "14" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 0 180)
+        (length 2.54)
+        (name "SNB" (effects (font (size 1.27 1.27))))
+        (number "13" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 -2.54 180)
+        (length 2.54)
+        (name "SOB" (effects (font (size 1.27 1.27))))
+        (number "24" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 -7.62 180)
+        (length 2.54)
+        (name "GHC" (effects (font (size 1.27 1.27))))
+        (number "18" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 -10.16 180)
+        (length 2.54)
+        (name "SHC" (effects (font (size 1.27 1.27))))
+        (number "19" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 -12.7 180)
+        (length 2.54)
+        (name "GLC" (effects (font (size 1.27 1.27))))
+        (number "20" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 -15.24 180)
+        (length 2.54)
+        (name "SPC" (effects (font (size 1.27 1.27))))
+        (number "21" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at 12.7 -17.78 180)
+        (length 2.54)
+        (name "SNC" (effects (font (size 1.27 1.27))))
+        (number "22" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 -20.32 180)
+        (length 2.54)
+        (name "SOC" (effects (font (size 1.27 1.27))))
+        (number "23" (effects (font (size 1.27 1.27)))))))
+  (symbol "AS5047P"
+    (pin_names (offset 1.016))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 13.97 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "AS5047P"
+      (at 0 -13.97 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "https://ams-osram.com/products/sensor-solutions/position-sensors/ams-as5047p-high-resolution-position-sensor"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "AS5047P (JCB-1 custom symbol)"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "AS5047P_0_1"
+      (rectangle
+        (start -10.16 12.7)
+        (end 10.16 -12.7)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "AS5047P_1_1"
+      (pin power_in line
+        (at -12.7 10.16 0)
+        (length 2.54)
+        (name "VDD" (effects (font (size 1.27 1.27))))
+        (number "11" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 7.62 0)
+        (length 2.54)
+        (name "VDD3V3" (effects (font (size 1.27 1.27))))
+        (number "12" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "CSn" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 0 0)
+        (length 2.54)
+        (name "CLK" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "MISO" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 -5.08 0)
+        (length 2.54)
+        (name "MOSI" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 -10.16 0)
+        (length 2.54)
+        (name "TEST" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -12.7 0)
+        (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "13" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 10.16 180)
+        (length 2.54)
+        (name "A" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 7.62 180)
+        (length 2.54)
+        (name "B" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 5.08 180)
+        (length 2.54)
+        (name "I/PWM" (effects (font (size 1.27 1.27))))
+        (number "14" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 0 180)
+        (length 2.54)
+        (name "U" (effects (font (size 1.27 1.27))))
+        (number "10" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 -2.54 180)
+        (length 2.54)
+        (name "V" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.27 1.27)))))
+      (pin output line
+        (at 12.7 -5.08 180)
+        (length 2.54)
+        (name "W/PWM" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.27 1.27)))))))
+  (symbol "TPS3431"
+    (pin_names (offset 1.016))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 13.97 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "TPS3431"
+      (at 0 -13.97 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DFN_QFN:Texas_DRB0008A"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3431.pdf"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "TPS3431 (JCB-1 custom symbol)"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "TPS3431_0_1"
+      (rectangle
+        (start -10.16 12.7)
+        (end 10.16 -12.7)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "TPS3431_1_1"
+      (pin power_in line
+        (at -12.7 10.16 0)
+        (length 2.54)
+        (name "VDD" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 7.62 0)
+        (length 2.54)
+        (name "EN" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 5.08 0)
+        (length 2.54)
+        (name "WDI" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "SET1" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -12.7 0 0)
+        (length 2.54)
+        (name "CWD" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -5.08 0)
+        (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -7.62 0)
+        (length 2.54)
+        (name "PAD" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.27 1.27)))))
+      (pin open_collector line
+        (at 12.7 10.16 180)
+        (length 2.54)
+        (name "WDO" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27)))))
+      (pin open_collector line
+        (at 12.7 7.62 180)
+        (length 2.54)
+        (name "ENOUT" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.27 1.27))))))))

@@ -1,0 +1,409 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.45,
+        "min_via_annular_width": 0.1,
+        "min_through_hole_diameter": 0.2,
+        "min_hole_to_hole": 0.25,
+        "min_hole_clearance": 0.2,
+        "min_copper_edge_clearance": 0.3,
+        "solder_mask_to_copper_clearance": 0.0,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.6,
+        "min_text_thickness": 0.1
+      }
+    }
+  },
+  "meta": {
+    "filename": "JCB-1.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647
+      },
+      {
+        "name": "POWER",
+        "clearance": 0.6,
+        "track_width": 2.0,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0
+      },
+      {
+        "name": "GATE",
+        "clearance": 0.2,
+        "track_width": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1
+      },
+      {
+        "name": "KELVIN",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2
+      },
+      {
+        "name": "ANALOG",
+        "clearance": 0.15,
+        "track_width": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3
+      },
+      {
+        "name": "ISO",
+        "clearance": 0.2,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4
+      },
+      {
+        "name": "FIELD",
+        "clearance": 0.2,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "POWER",
+        "pattern": "/VIN"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/VSNS"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/VBUS"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/PH_*"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/PGND"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/SRC_*"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "/GH?"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "/GL?"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "/G_*"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "/HS_GATE*"
+      },
+      {
+        "netclass": "KELVIN",
+        "pattern": "/SO?"
+      },
+      {
+        "netclass": "KELVIN",
+        "pattern": "/ISNS_*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "/AIN*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "/BR*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "/VEXC*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "/+3V3A"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "/AGND"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "/VREF_2V5"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "/REF_NR"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "/CANH"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "/CANL"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "/CAN_TH"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "/CAN_MID"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "/GND_ISO*"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "/VISO*"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "/STO_?_24V"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "/STO_?_SNS"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "/STO_?_IN"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "/GND_FIELD"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "unconnected-(U15-OUT*"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "VIN"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "VSNS"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "PH_*"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "PGND"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "SRC_*"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "GH?"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "GL?"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "G_*"
+      },
+      {
+        "netclass": "GATE",
+        "pattern": "HS_GATE*"
+      },
+      {
+        "netclass": "KELVIN",
+        "pattern": "SO?"
+      },
+      {
+        "netclass": "KELVIN",
+        "pattern": "ISNS_*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "AIN*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "BR*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "VEXC*"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "+3V3A"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "AGND"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "VREF_2V5"
+      },
+      {
+        "netclass": "ANALOG",
+        "pattern": "REF_NR"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "CANH"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "CANL"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "CAN_TH"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "CAN_MID"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "GND_ISO*"
+      },
+      {
+        "netclass": "ISO",
+        "pattern": "VISO*"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "STO_?_24V"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "STO_?_SNS"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "STO_?_IN"
+      },
+      {
+        "netclass": "FIELD",
+        "pattern": "GND_FIELD"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "VIN_N"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "/VIN_N"
+      }
+    ]
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [],
+  "text_variables": {}
+}

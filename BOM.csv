@@ -1,0 +1,49 @@
+Ref,Qty,Value,Manufacturer,MPN,LCSC,KiCad_Footprint,Block,Verified,Notes
+U1,1,STM32G474RET6,STMicroelectronics,STM32G474RET6,,Package_QFP:LQFP-64_10x10mm_P0.5mm,MCU,Y (family/specs ST; symbol STM32G474RETx in KiCad 10),Confirm LQFP64 in ST ordering table
+U2,1,LM5069MM-2/NOPB,Texas Instruments,LM5069MM-2/NOPB,C111822,Package_SO:MSOP-10_3x3mm_P0.5mm,Power entry,Y (TI active; VSSOP-10 DGS),Auto-retry variant
+Q7 Q9 Q11 Q12,4,CSD19532Q5B,Texas Instruments,CSD19532Q5B,C2832190 (T reel),Package_TO_SOT_SMD:TDSON-8-1,Power entry,Y,Q7 Q9 hot-swap pass FETs; Q11 Q12 reverse-polarity FETs
+R58,1,10,,,,Resistor_SMD:R_0603_1608Metric,Power entry,,Q9 gate resistor
+D6,1,1N4148W,Diodes Inc.,1N4148W-7-F,,Diode_SMD:D_SOD-123,Power entry,N (check),dv/dt start-up
+Q10,1,MMBTA92,onsemi,MMBTA92LT1G,,Package_TO_SOT_SMD:SOT-23,Power entry,N (check),Discharges C80
+C80,1,47nF 100V X7R,Murata,GRM21BR72A473KA01L,,Capacitor_SMD:C_0805_2012Metric,Power entry,N (check),Start-up ramp
+R59,1,1k,,,,Resistor_SMD:R_0603_1608Metric,Power entry,,Q10 collector
+RSNS1,1,2 mOhm 1W 2512,Vishay Dale,WSL25122L000FEA,,Resistor_SMD:R_2512_6332Metric,Power entry,Y (DigiKey listing),Hot-swap sense; set ILIM=55mV/2mOhm
+D1,1,5.0SMDJ48A,Littelfuse,5.0SMDJ48A,,Diode_SMD:D_SMC,Power entry,Y (distributor listings),48 V standoff; 77.4 V at 64.7 A
+C1 C2 C74-C79,8,47uF 80V hybrid,Panasonic,EEH-ZA1K470P,,Capacitor_SMD:CP_Elec_10x10.5,Bulk,Y (distributor listings),1.7 A ripple each at 100 kHz; 36 mOhm; check land pattern
+C3-C8,6,2.2uF 100V X7S 1210,Murata,GRM32ER72A225KA35L,,Capacitor_SMD:C_1210_3225Metric,Hot loop,N (check),DC-bias derates ~50% at 48V
+U3,1,DRV8353RS,Texas Instruments,DRV8353RSRGZR,,Package_DFN_QFN:Texas_RGZ0048A_VQFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm_ThermalVias,Inverter,Y (TI; DigiKey backorder ~18 wk),No KiCad symbol - create from datasheet SLVSDY6
+Q1-Q6,6,CSD19532Q5B,Texas Instruments,CSD19532Q5B,C2832190 (T reel),Package_TO_SOT_SMD:TDSON-8-1,Inverter,Y,100V 4.9mOhm max
+R1-R3,3,2 mOhm 1W 2512,Vishay Dale,WSL25122L000FEA,,Resistor_SMD:R_2512_6332Metric,Inverter,Y,Low-side shunts; use WSLF25122L000FEA (5W) if >15A RMS
+L1,1,47uH,Bourns,SRR1260-470M,,Inductor_SMD:L_Bourns_SRR1260,Buck (in DRV),N (check),Per DRV8353R buck design equations
+U4-U5,2,TPS7A2033PDBVR,Texas Instruments,TPS7A2033PDBVR,C2862740,Package_TO_SOT_SMD:SOT-23-5,LDO 3V3D/3V3A,Y,
+U6,1,AS5047P-ATSM,ams OSRAM,AS5047P-ATSM,C962063,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Motor encoder,Y (lifecycle PCN seen - confirm),No KiCad symbol; alt MA732 / AS5147P
+U7-U8,2,THVD1450DR,Texas Instruments,THVD1450DR,C2671361,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,BiSS-C RS-485,Y,
+U9,1,ADS131M08IPBSR,Texas Instruments,ADS131M08IPBSR,,Package_QFP:TQFP-32_5x5mm_P0.5mm,F/T ADC,Partial (device Y; IPBSR suffix not confirmed),Check TI ordering info
+U14,1,REF5025AIDR,Texas Instruments,REF5025AIDR,,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,F/T excitation,N (check),Buffer with OPA2192 if >10mA total bridge load
+U10,1,TPS3431SDRBR,Texas Instruments,TPS3431SDRBR,,Package_DFN_QFN:Texas_DRB0008A,Safety,Partial (device Y; R=reel),No KiCad symbol
+U11,1,SN74LVC1G11DBVR,Texas Instruments,SN74LVC1G11DBVR,,Package_TO_SOT_SMD:SOT-23-6,Safety AND,N (check),3-input AND
+U12-U13,2,ISO1211DR,Texas Instruments,ISO1211DR,C2674102,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,STO inputs,Y,RSENSE 562 Ohm for IEC 61131-2 Type 3
+U15,1,ISOW1044DFMR,Texas Instruments,ISOW1044DFMR,,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,CAN-FD,Y (device/package); successor ISOW1050 exists,5 kVrms reinforced; 2 ferrite beads on VISO
+Q8,1,DMN6140L-7,Diodes Inc,DMN6140L-7,,Package_TO_SOT_SMD:SOT-23,Brake,Y,Brake coil <=1A @24V
+D3,1,STPS1H100A,STMicroelectronics,STPS1H100A,,Diode_SMD:D_SMA,Brake flyback,N (check),
+Y1,1,24MHz 3225,Abracon,ABM8-24.000MHZ-B2-T,,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,MCU clock,N (check),CL 18pF -> verify load caps
+J1,1,VBUS in 2p,Phoenix Contact,1711725,,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,Power entry,Y (MKDS 3/2-5.08; 24 A nominal per Farnell),Screw terminal; pin 1 PGND pin 2 VIN
+J2,1,Motor UVW 3p,Phoenix Contact,1711738,,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal,Inverter,Y (MKDS 3/3-5.08; 24 A nominal per Farnell),Screw terminal; pins 1/2/3 = A/B/C
+J3+J10,2,CAN-FD 4p,JST,SM04B-GHS-TB,,Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal,CAN-FD,Footprint Y,CANH CANL GND_ISO SHIELD
+J4,1,Joint encoder 6p,JST,SM06B-GHS-TB,,Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal,BiSS-C,Footprint Y,
+J5+J9,2,F/T bridges 8p,JST,SM08B-GHS-TB,,Connector_JST:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal,F/T,Footprint Y,
+J6,1,Brake 4p (2 per conductor),JST,SM04B-GHS-TB,,Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal,Brake,Footprint Y,2 pins per conductor
+J7,1,SWD Tag-Connect,Tag-Connect,TC2050-IDC-NL,,Connector:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical,Debug,Footprint Y,No part placed - pads only
+J8,1,STO 24V 4p,JST,SM04B-GHS-TB,,Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal,Safety,Footprint Y,STO_A STO_B 24V_FIELD GND_FIELD
+RT1,1,NTC 10k B3380,Murata,NCP18XH103F03RB,,Resistor_SMD:R_0603_1608Metric,Thermal,N (check),Place between Q2 and Q4
+--,~60,0603 R/C passives,Yageo/Murata,RC0603FR-07xxxxL / GRM188R71xxxx,,Resistor_SMD:R_0603_1608Metric / Capacitor_SMD:C_0603_1608Metric,Misc,--,Decoupling 100nF per supply pin + 4.7uF per rail
+U16,1,OPA197,Texas Instruments,OPA197IDBVR,,Package_TO_SOT_SMD:SOT-23-5,F/T excitation buffer,N (check),Buffers REF5025 (10 mA max) to drive 6 bridges
+D4,1,STPS1H100A,STMicroelectronics,STPS1H100A,,Diode_SMD:D_SMA,DRV8353R buck catch diode,N (check),Non-synchronous LM5008A-type buck needs it
+D5,1,LED green 0603,Any,,,LED_SMD:LED_0603_1608Metric,Status,--,
+F1,1,Polyfuse 200mA 1206,Bourns,MF-NSMF020-2,,Fuse:Fuse_1206_3216Metric,Encoder supply,N (check),
+FB1-FB3,3,Ferrite 600R@100MHz,Murata,BLM18KG601SN1D,,Inductor_SMD:L_0603_1608Metric,Analog + ISOW1044 EMI,N (check),
+NT1-NT2,2,Net tie,--,,,NetTie:NetTie-2_SMD_Pad2.0mm / NetTie-2_SMD_Pad0.5mm,Ground star points,--,PGND-GND and AGND-GND
+H1-H6,6,M3 hole,--,,,MountingHole:MountingHole_3.2mm_M3,Mechanical,--,
+--,--,Full per-reference BOM,--,--,--,--,--,--,See JCB-1/JCB-1_BOM_grouped.csv (exported from the schematic)
+D7,1,15V zener,Diodes Inc.,BZT52C15-7-F,,Diode_SMD:D_SOD-123,Power entry,N (check),Gate clamp of Q11 Q12
+R60,1,47k,,,,Resistor_SMD:R_0603_1608Metric,Power entry,,Gate resistor of Q11 Q12

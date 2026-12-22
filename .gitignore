@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+firmware/build/
+*.lck
+*.kicad_prl
+*-backups/
+fp-info-cache
+JCB-1_project.zip
+tools/[[](*

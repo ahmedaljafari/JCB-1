@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "JCB")(type "KiCad")(uri "${KIPRJMOD}/JCB.kicad_sym")(options "")(descr "JCB-1 custom symbols"))
+)

@@ -1,0 +1,116 @@
+(version 1)
+# JCB-1 custom design rules (KiCad 7-10). Copy next to JCB-1.kicad_pcb as JCB-1.kicad_dru.
+#
+# First create these net classes in Board Setup > Net Classes and assign them by pattern:
+#   POWER   : VIN, VBUS, PH_A, PH_B, PH_C, PGND        (track 4.0 mm, clearance 0.6 mm)
+#   GATE    : GH_*, GL_*                               (track 0.4 mm)
+#   KELVIN  : SP_*, SN_*, ISNS_*                       (track 0.2 mm, diff pair 0.2/0.2)
+#   ANALOG  : AIN*, VEXC*, +3V3A, AGND                 (track 0.15 mm)
+#   ISO     : CANH, CANL, GND_ISO, /CAN_SHIELD         (barrier side of U15)
+#   FIELD   : STO_A_24V, STO_B_24V, 24V_FIELD, GND_FIELD (field side of U12/U13)
+#   Default : everything else                          (0.15 / 0.15 mm)
+
+# ---------- Fab floor (typical 6L, 2oz outer) ----------
+# Kept first on purpose: later rules take precedence, so every stricter rule below overrides it.
+(rule "2oz outer minimum spacing"
+  (layer outer)
+  (constraint clearance (min 0.15mm)))
+
+# ---------- Motor bus / phases: IPC-2221B 51-100 V ----------
+(rule "POWER clearance outer (IPC-2221B B2)"
+  (layer outer)
+  (condition "A.NetClass == 'POWER' && A.Net != B.Net")
+  (constraint clearance (min 0.6mm)))
+
+(rule "POWER clearance inner (IPC-2221B B1, with margin)"
+  (layer inner)
+  (condition "A.NetClass == 'POWER' && A.Net != B.Net")
+  (constraint clearance (min 0.2mm)))
+
+(rule "POWER minimum track width"
+  (condition "A.NetClass == 'POWER'")
+  (constraint track_width (min 2.0mm) (opt 4.0mm)))
+
+(rule "POWER via size"
+  (condition "A.NetClass == 'POWER' && A.Type == 'Via'")
+  (constraint hole_size (min 0.4mm))
+  (constraint via_diameter (min 0.8mm)))
+
+# ---------- Isolation barriers ----------
+(rule "CAN isolation barrier (U15 SOIC-20W, 8 mm)"
+  (condition "A.NetClass == 'ISO' && B.NetClass != 'ISO'")
+  (constraint clearance (min 8.0mm))
+  (constraint creepage (min 8.0mm)))
+
+(rule "STO field isolation (U12/U13 SOIC-8, 4 mm)"
+  (condition "A.NetClass == 'FIELD' && B.NetClass != 'FIELD'")
+  (constraint clearance (min 4.0mm))
+  (constraint creepage (min 4.0mm)))
+
+# Isolator bodies themselves span the barrier; exempt items inside the same isolator.
+# (Later rules take precedence over earlier ones in KiCad.)
+# Comes after the 4 mm rule, which would otherwise also decide the CAN side against the STO side.
+(rule "CAN side to STO field side, 8 mm"
+  (condition "A.NetClass == 'ISO' && B.NetClass == 'FIELD'")
+  (constraint clearance (min 8.0mm))
+  (constraint creepage (min 8.0mm)))
+
+(rule "Isolator U15 exempt"
+  (condition "A.memberOfFootprint('U15') && B.memberOfFootprint('U15')")
+  (constraint clearance (min 0.15mm))
+  (constraint creepage (min 0mm)))
+
+(rule "Isolator U12 exempt"
+  (condition "A.memberOfFootprint('U12') && B.memberOfFootprint('U12')")
+  (constraint clearance (min 0.15mm))
+  (constraint creepage (min 0mm)))
+
+(rule "Isolator U13 exempt"
+  (condition "A.memberOfFootprint('U13') && B.memberOfFootprint('U13')")
+  (constraint clearance (min 0.15mm))
+  (constraint creepage (min 0mm)))
+
+# ---------- Analog hygiene ----------
+(rule "Keep analog away from switch nodes"
+  (condition "A.NetClass == 'ANALOG' && (B.NetName == '/PH_A' || B.NetName == '/PH_B' || B.NetName == '/PH_C' || B.NetClass == 'GATE')")
+  (constraint clearance (min 1.5mm)))
+
+(rule "Kelvin sense width"
+  (condition "A.NetClass == 'KELVIN'")
+  (constraint track_width (min 0.15mm) (opt 0.2mm)))
+
+(rule "Gate drive width"
+  (condition "A.NetClass == 'GATE'")
+  (constraint track_width (min 0.3mm) (opt 0.4mm)))
+
+# ---------- Fab limits (typical 6L, 2oz outer) ----------
+
+(rule "Copper to board edge"
+  (constraint edge_clearance (min 0.4mm)))
+
+# Thin tracks and small (0.6 mm) vias on power nets are Kelvin sense taps (SHx, SPx, SNx): they
+# carry no load current and see at most VBUS (<= 60 V), so 0.2 mm is enough
+# (IPC-2221B B1 internal / B4 external coated). Load-current copper (pours, 0.8 mm vias) keeps 0.6 mm.
+(rule "Sense taps on power nets"
+  (condition "A.NetClass == 'POWER' && ((A.Type == 'Track' && A.Width < 0.5mm) || (A.Type == 'Via' && A.Diameter < 0.7mm))")
+  (constraint clearance (min 0.2mm))
+  (constraint track_width (min 0.2mm))
+  (constraint via_diameter (min 0.6mm))
+  (constraint hole_size (min 0.3mm)))
+
+# DRV8353RS VQFN-48 has 0.5 mm pin pitch (0.25 mm between its own pads): the POWER 0.6 mm
+# clearance cannot apply to its pins. Copper of other nets keeps 0.15 mm (solder-mask coated, B4).
+(rule "DRV8353 fine-pitch fan-out"
+  (condition "A.memberOfFootprint('U3')")
+  (constraint clearance (min 0.15mm)))
+
+# LM5069 hot-swap controller (VSSOP-10, 0.5 mm pitch): VIN/VBUS pins sit between its own signal pins.
+# HS_DVDT stays within a diode drop of HS_GATE; against everything else it can see the full bus voltage.
+(rule "Hot-swap ramp nets, up to 60 V"
+  (layer outer)
+  (condition "(A.NetName == '/HS_DVDT' || A.NetName == '/HS_DIS') && A.Net != B.Net && B.NetClass != 'GATE'")
+  (constraint clearance (min 0.6mm)))
+
+(rule "LM5069 fine pitch"
+  (condition "A.memberOfFootprint('U2')")
+  (constraint clearance (min 0.15mm)))
