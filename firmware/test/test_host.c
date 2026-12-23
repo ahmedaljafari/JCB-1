@@ -192,6 +192,9 @@ int main(void) {
   CHECK(!cmd_decode(fr, 12, &c), "length"); fr[5] ^= 1; CHECK(!cmd_decode(fr, 16, &c), "checksum");
   put_f(fr + 4, NAN); SEAL(fr, 16); CHECK(!cmd_decode(fr, 16, &c), "NaN"); put_f(fr + 4, 0); fr[2] = 3; SEAL(fr, 16); CHECK(!cmd_decode(fr, 16, &c), "mode");
   CHECK(dlc_bytes(8) == 8 && dlc_bytes(10) == 16 && dlc_bytes(13) == 32 && dlc_bytes(15) == 64, "dlc");
+  uint8_t p2[2]; put_count16(p2, 32768); CHECK(p2[0] == 0 && p2[1] == 0x80, "counter must not saturate");
+  put_count16(p2, 65537); CHECK(p2[0] == 1 && p2[1] == 0, "counter must wrap");
+  put16(p2, 40000); CHECK(p2[0] == 0xFF && p2[1] == 0x7F, "measurements must saturate");
   test_sensors();
   test_align();
   test_joint();

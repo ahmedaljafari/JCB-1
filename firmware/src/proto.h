@@ -40,4 +40,5 @@ static inline bool set_decode(const uint8_t *d, unsigned len, set_t *c) {
 }
 static inline unsigned dlc_bytes(uint32_t dlc) { static const uint8_t n[] = {12, 16, 20, 24, 32, 48, 64}; return dlc < 9 ? dlc : n[dlc - 9]; }
 static inline void put16(uint8_t *p, int32_t v) { if (v > 32767) v = 32767; if (v < -32768) v = -32768; p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
+static inline void put_count16(uint8_t *p, uint32_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }     /* wraps; put16 saturates */
 #endif

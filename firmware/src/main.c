@@ -328,6 +328,7 @@ static void can_init(void) {
   CANR(0x18) &= ~1u;
 }
 static void can_poll(void) {
+  if (CANR(0x18) & 1u) CANR(0x18) &= ~1u;            /* bus-off sets INIT: clear it, the controller rejoins after 129 x 11 recessive bits */
   while (CANR(0x90) & 15u) {
     uint32_t gi = CANR(0x90) >> 8 & 3u, a = SRAMCAN1 + 0xB0 + 72 * gi, w[4];
     for (int k = 0; k < 4; k++) w[k] = R32(a + 8 + 4 * k);
@@ -345,7 +346,7 @@ static void can_status(float temp) {
   uint8_t *b = (uint8_t *)w;
   b[0] = (uint8_t)safe.st; b[1] = cmd.seq; put16(b + 2, (int32_t)safe.faults);
   put16(b + 4, (int32_t)(iq_out * 100)); put16(b + 6, (int32_t)(vbus_f * 100)); put16(b + 8, (int32_t)(temp * 10));
-  put16(b + 10, (int32_t)(speed_rad * 10)); put16(b + 12, (int32_t)ft_count);
+  put16(b + 10, (int32_t)(speed_rad * 10)); put_count16(b + 12, ft_count);
   for (int k = 0; k < 6; k++) { uint32_t v = (uint32_t)ft[k]; b[14 + 3 * k] = (uint8_t)v; b[15 + 3 * k] = (uint8_t)(v >> 8); b[16 + 3 * k] = (uint8_t)(v >> 16); }
   R32(a) = (0x180u + NODE_ID) << 18;
   R32(a + 4) = 13u << 16 | 1u << 20 | 1u << 21;              /* 32 bytes, bit-rate switch, FD */
