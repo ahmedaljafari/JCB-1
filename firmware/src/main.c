@@ -359,7 +359,7 @@ static void can_status2(void) {                      /* joint, speed, wrench: 48
   uint8_t *b = (uint8_t *)w;
   float f[6];
   ft_wrench(&set, ft_r, f);
-  b[0] = (uint8_t)((joint_ok ? 1 : 0) | (ft_ok ? 2 : 0) | (safe.aligned ? 4 : 0) | (ft_tare_n ? 8 : 0));
+  b[0] = (uint8_t)((joint_ok ? 1 : 0) | (ft_ok ? 2 : 0) | (safe.aligned ? 4 : 0) | (ft_tare_n ? 8 : 0) | (enc_ok ? 16 : 0));
   b[1] = set_count; b[2] = set_result; b[3] = (uint8_t)motion.mode;
   put_f(b + 4, joint_pos); put_f(b + 8, speed_rad); put_f(b + 12, motion.pos_ref);
   for (int k = 0; k < 6; k++) put_f(b + 16 + 4 * k, f[k]);

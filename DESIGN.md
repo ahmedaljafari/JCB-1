@@ -392,11 +392,11 @@ and loaded joint in the loop). **It has never run on a board**, and its motor, g
    |---|---|---|
    | +5V, +3V3D, +5V_ENC during and after the STO edge | no dip that resets U1 | |
    | Joint encoder: `0x281` flag bit 0, and position follows the shaft | stays 1, follows | |
-   | Motor encoder: angle and `enc_err` over SWD (U6 shares SPI1 with the disabled U3) | angle follows, no new errors | |
+   | Motor encoder: `0x281` flag bit 4, motor speed follows the shaft; `enc_err` over SWD (U6 shares SPI1 with the disabled U3) | stays 1, follows, no new errors | |
    | Joint position before STO, after the stop and after recovery | same reference, no jump | |
    | Longest gap in readback while U3 is set up again after STO closes | short, no `F_ENC` | |
 
    Repeat with a watchdog timeout. That case is different: WDO also resets U1, so readback stops until the firmware has restarted. Record how long, and whether the absolute position comes back correct.
-   Status frames carry no health flag for the motor encoder: after an STO trip a dead U6 shows only over SWD.
+   Then, with the power off, lift R57 (motor encoder data line), power up again with STO open: `0x281` bit 4 must read 0. Refit R57 afterwards.
 5. Motor: open-loop V/f at 10 % duty → current loop → encoder alignment → speed loop → position loop.
 6. F/T: zero offset, then a 6 × 6 calibration matrix with known loads.
