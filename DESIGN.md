@@ -385,5 +385,18 @@ and loaded joint in the loop). **It has never run on a board**, and its motor, g
 2. SWD flash. Read the DRV8353 SPI registers. Check AS5047P angle and ADS131M08 ID.
 3. CAN-FD loopback, then 2 nodes.
 4. Close the STO loop and the watchdog: verify that DRV_EN drops when either channel or the watchdog fails.
+   **Fault injection: is the encoder readback still alive after STO?** Not measured yet. Expected from the design: yes, because STO only pulls DRV_EN low; the 5 V buck in U3 is a separate die (§3) that ENABLE does not control, so +3V3D and +5V_ENC stay up, and the firmware keeps reading both encoders in the FAULT state.
+   With the drive enabled (repeat at standstill and while turning), open STO_A, then STO_B, then both. Turn the shaft by hand after the stop, then close STO again and record:
+
+   | Record | Expected | Measured |
+   |---|---|---|
+   | +5V, +3V3D, +5V_ENC during and after the STO edge | no dip that resets U1 | |
+   | Joint encoder: `0x281` flag bit 0, and position follows the shaft | stays 1, follows | |
+   | Motor encoder: angle and `enc_err` over SWD (U6 shares SPI1 with the disabled U3) | angle follows, no new errors | |
+   | Joint position before STO, after the stop and after recovery | same reference, no jump | |
+   | Longest gap in readback while U3 is set up again after STO closes | short, no `F_ENC` | |
+
+   Repeat with a watchdog timeout. That case is different: WDO also resets U1, so readback stops until the firmware has restarted. Record how long, and whether the absolute position comes back correct.
+   Status frames carry no health flag for the motor encoder: after an STO trip a dead U6 shows only over SWD.
 5. Motor: open-loop V/f at 10 % duty → current loop → encoder alignment → speed loop → position loop.
 6. F/T: zero offset, then a 6 × 6 calibration matrix with known loads.
