@@ -31,7 +31,7 @@ The last byte of each frame the board receives is NOT(XOR of the bytes before it
 
 | ID | Direction | Content |
 |---|---|---|
-| `0x101`, 16 bytes | command, at least every 50 ms or the drive faults | `[0]` bit 0 enable, bit 1 clear fault; `[1]` sequence; `[2]` mode 0 torque, 1 speed, 2 position; `[4..7]` target: A, rad/s or rad at the joint; `[8..11]` extra current (A), e.g. gravity compensation |
+| `0x101`, 16 bytes | command, at least every 50 ms or the drive faults | `[0]` bit 0 enable, bit 1 clear fault; `[1]` sequence; `[2]` mode 0 torque, 1 speed, 2 position; `[4..7]` target: A, rad/s or rad at the joint; `[8..11]` extra current (A), used only in speed and position mode, e.g. gravity compensation; in torque mode add it to the target |
 | `0x201`, 8 bytes | settings, only while the bridge is off | `[0]` operation, `[1]` index, `[2..5]` value |
 | `0x181`, 32 bytes | status, every 2 ms | state, sequence, faults (16 bit), iq, bus voltage, temperature, motor speed, F/T counter (unsigned 16 bit, wraps), 6 × 24-bit raw bridge |
 | `0x281`, 48 bytes | status, every 4 ms | flags (bit 0 joint encoder ok, 1 F/T ok, 2 aligned, 3 tare running, 4 motor encoder ok; also valid in the fault state), settings counter, settings result (1 done, 2 refused), mode, joint position, motor speed, profile position, Fx Fy Fz Tx Ty Tz |
