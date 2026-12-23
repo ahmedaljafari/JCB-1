@@ -9,7 +9,7 @@ static const float HI[P_COUNT] = {500.0f, 200.0f, 10.0f, 500.0f, 50.0f, 1000.0f,
 static float clampf(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
 static float absf(float x) { return x < 0 ? -x : x; }
 static float sqrt_f(float x) {
-#if defined(__ARM_FP)
+#if defined(__ARM_FP) && !defined(__aarch64__)     /* 64-bit ARM PCs define __ARM_FP too */
   float r; __asm volatile("vsqrt.f32 %0, %1" : "=t"(r) : "t"(x)); return r;
 #else
   return __builtin_sqrtf(x);
