@@ -278,7 +278,7 @@ Vias: 0.3 mm drill / 0.6 mm pad for signal; 0.4/0.8 mm for power (≈ 1.5 A each
 | File | What it is |
 |---|---|
 | `JCB-1/JCB-1.kicad_pro` | Project: net classes (POWER, GATE, KELVIN, ANALOG, ISO, FIELD) assigned by net-name pattern, fab minimums |
-| `JCB-1/JCB-1.kicad_sch` | Full schematic, one sheet, 201 parts in 9 framed blocks. Inside each block every connection is a drawn wire (junction dots at every T); supply/ground rails use power symbols (VBUS, +3V3D, PGND, AGND, ...); a net label appears only where a signal also continues in another block |
+| `JCB-1/JCB-1.kicad_sch` | Full schematic, one sheet, 201 parts in 9 framed blocks. Every signal is a drawn wire, inside a block and from block to block (junction dots at every T); net labels only name the wires. Supply/ground rails use power symbols (VBUS, +3V3D, PGND, AGND, ...), with neighbouring parts on one rail joined by a drawn wire |
 | `JCB-1/JCB.kicad_sym` + `sym-lib-table` | Custom symbols DRV8353RS, AS5047P, TPS3431 (pin numbers from the TI/ams datasheet pin tables) |
 | `JCB-1/JCB-1.kicad_pcb` | 120 × 90 mm, 6-layer board: all footprints placed by block, every pad on its net, GND/AGND/PGND/GND_FIELD/GND_ISO planes on In1/In4, VBUS/+3V3 planes on In3 |
 | `JCB-1/JCB-1.kicad_dru` | Custom DRC rules (same as the top-level copy) |
@@ -287,7 +287,7 @@ Vias: 0.3 mm drill / 0.6 mm pad for signal; 0.4/0.8 mm for power (≈ 1.5 A each
 | `JCB-1/JCB-1_schematic.pdf` | Schematic plot |
 | `JCB-1/JCB-1_BOM_grouped.csv` | BOM exported from the schematic (refs, value, footprint, MPN, qty) |
 | `tools/netlist.py` | Single source of truth: parts, footprints, pin → net |
-| `tools/gen_sch.py` | netlist.py → wired schematic (grid maze router: orthogonal wires, bend-minimised, crossings only at right angles without a junction) |
+| `tools/gen_sch.py` | netlist.py → wired schematic (grid maze router: orthogonal wires, bend-minimised, crossings only at right angles without a junction). Needs gcc in PATH, or its bin folder in `HOSTGCC`, for `tools/sch_route.c`, the search kernel for the wires between blocks |
 | `tools/sch_common.py` | Custom symbol definitions and pin mapping shared by the generator and the checker |
 | `tools/check_netlist.py` | Compares KiCad's netlist of the drawn schematic with netlist.py pin by pin (catches any open or short in the wiring) |
 | `tools/gen_pcb.py` | KiCad-exported netlist → placed PCB with planes (run with KiCad's Python). The half-bridges are fixed vertical stacks (caps → HS FET → LS FET → shunt) in columns A/B/C at x = 41.5/53.5/65.5 mm, ordered like U3's driver pins |
@@ -319,7 +319,7 @@ Regenerating overwrites the PCB, so once you start routing by hand, make changes
 
 ### 5.1 Verification status (KiCad 10.0.7, 2026-12-19)
 - **ERC: 0 errors, 0 warnings.**
-- **Wiring check:** all 691 symbol pins of the wired schematic sit on the intended net from netlist.py: 0 opens, 0 shorts, no connection drawn only by a label inside a block.
+- **Wiring check:** all 691 symbol pins of the wired schematic sit on the intended net from netlist.py: 0 opens, 0 shorts. No signal is joined only by a label: all 48 links between blocks are drawn wires.
 - **DRC schematic parity: 0 issues.** Every footprint is linked to its symbol, and the nets match.
 - **DRC (custom rules, schematic parity): 0 errors, 0 parity issues, 0 unconnected items, 3 warnings.** The warnings are `silk_edge_clearance`: library silkscreen lines of J1 and J2 that cross the board edge, clipped by the fab.
 - **Creepage: 0 violations**, checked separately for the 8 mm (CAN) and 4 mm (STO) barriers on the part of the board with x ≥ 90 mm. All isolated copper lies at x ≥ 103.5 mm, so nothing left of 90 mm can matter. The check first found the inner STO and CAN planes only 4 mm apart instead of 8 mm; they are now 8.4 mm apart, and a rule in `JCB-1.kicad_dru` covers that pair. On a full board the creepage check takes over an hour.

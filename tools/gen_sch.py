@@ -4,16 +4,22 @@ Generate the wired JCB-1 schematic from netlist.py.
 * Inside every functional block, all connections are drawn as real wires
   (grid maze router: orthogonal, bend-minimising, crossings only at right angles
   with no junction, junction dots at every T).
-* Supply and ground rails use KiCad power symbols (VBUS, +3V3D, PGND, GND, ...).
-* A signal that leaves its block carries one net label in each block it reaches,
-  as on a professional multi-block sheet.
+* Signals that continue in another block are drawn as real wires too, through the
+  channels between the blocks. The net label stays as a name, not as the connection.
+* Supply and ground rails use KiCad power symbols (VBUS, +3V3D, PGND, GND, ...);
+  neighbouring parts on the same rail are joined by a drawn rail wire.
 Usage:  python gen_sch.py <output_dir>
 """
+import ctypes
 import heapq
 import json
 import math
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
+from array import array
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import netlist  # noqa: E402
@@ -22,6 +28,9 @@ from sch_common import CUSTOM, PROJECT, ROOT_UUID, NO_BOM, make_custom, map_conn
 
 G = 1.27                     # routing / placement grid (mm)
 STUB = 2                     # stub length in grid cells
+RAIL = 60                    # longest gap (cells) bridged by a drawn supply rail in a row of parts
+LEFT = 50.0                  # left margin incl. wiring channel (mm)
+COL_GAP, ROW_GAP = 110.0, 55.0   # wiring channels between block columns / rows (mm)
 FONT = [Sym("font"), [Sym("size"), 1.27, 1.27]]
 
 POWER = {  # net -> power symbol
@@ -42,6 +51,23 @@ BLOCKS = [  # (title, regions)
     ("MECHANICAL", ["HOLE"]),
 ]
 DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+
+
+_KERNEL = []
+
+
+def kernel():
+    """Compile and load sch_route.c once (gcc from PATH, or from the folder in $HOSTGCC)."""
+    if not _KERNEL:
+        src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sch_route.c")
+        dll = os.path.join(tempfile.mkdtemp(prefix="jcb_"), "sch_route.dll")
+        env = dict(os.environ, PATH=os.environ.get("HOSTGCC", "") + os.pathsep + os.environ["PATH"])
+        gcc = shutil.which("gcc", path=env["PATH"])
+        if not gcc:
+            sys.exit("gen_sch.py needs gcc: put it in PATH or set HOSTGCC to its bin folder")
+        subprocess.run([gcc, "-O2", "-shared", "-static", "-o", dll, src], check=True, env=env)
+        _KERNEL.append(ctypes.CDLL(dll))
+    return _KERNEL[0]
 
 
 def mmv(g):
@@ -212,8 +238,13 @@ class Router:
         tx = sorted(targets, key=lambda g: abs(g[0] - start[0]) + abs(g[1] - start[1]))[:8]
         x0, y0, x1, y1 = self.b
 
+        occ_get, memo = self.occ.get, {}
+
         def h(c):
-            return min(abs(c[0] - g[0]) + abs(c[1] - g[1]) for g in tx)
+            v = memo.get(c)
+            if v is None:
+                v = memo[c] = min([abs(c[0] - g[0]) + abs(c[1] - g[1]) for g in tx])
+            return v
 
         openh = [(h(start), 0, start, -1, False)]
         best = {(start, -1): 0}
@@ -250,8 +281,8 @@ class Router:
                         continue
                 cost = gcost + 1 + (4 if d >= 0 and nd != d else 0) + self.soft.get(n, 0) + (3 if cross else 0)
                 for ax, ay in DIRS:
-                    m = (n[0] + ax, n[1] + ay)
-                    if any(o[0] != net for o in self.occ.get(m, [])):
+                    near = occ_get((n[0] + ax, n[1] + ay))
+                    if near and (len(near) > 1 or near[0][0] != net):
                         cost += 0.6
                 key = (n, nd)
                 if cost < best.get(key, 1e18):
@@ -259,6 +290,37 @@ class Router:
                     prev[key] = (cell, d)
                     heapq.heappush(openh, (cost + h(n), cost, n, nd, cross))
         return None
+
+    def join(self, net, sources, targets):
+        """Cheapest path between two separate wire groups of one net (search kernel: sch_route.c)."""
+        w, h = self.b[2] + 2, self.b[3] + 2
+        cls, flag, soft = bytearray(w * h), bytearray(w * h), array("f", bytes(4 * w * h))
+        inside = lambda c: 0 <= c[0] < w and 0 <= c[1] < h  # noqa: E731
+        for c, v in self.soft.items():
+            if inside(c):
+                soft[c[1] * w + c[0]] = v
+        for c, occ in self.occ.items():
+            if not occ or not inside(c):
+                continue
+            i = c[1] * w + c[0]
+            if any(o[0] != net for o in occ):
+                flag[i] |= 4
+            if any(o[0] == net for o in occ):
+                cls[i] = 4
+            else:
+                cls[i] = {"H": 1, "V": 2}.get(occ[0][1], 3) if len(occ) == 1 else 3
+        for c in self.hard:
+            if inside(c):
+                cls[c[1] * w + c[0]] = 3
+        for bit, group in ((1, sources), (2, targets)):
+            for c in group:
+                if c not in self.hard and all(o[0] == net for o in self.occ.get(c, [])):
+                    flag[c[1] * w + c[0]] |= bit
+        path = (ctypes.c_int32 * 20000)()
+        buf = lambda b, t: ctypes.cast((ctypes.c_char * len(memoryview(b).cast("B"))).from_buffer(b), t)  # noqa: E731
+        n = kernel().route(w, h, buf(cls, ctypes.c_void_p), buf(flag, ctypes.c_void_p), buf(soft, ctypes.c_void_p),
+                           ctypes.c_float(6), ctypes.c_float(2), ctypes.c_float(1.5), path, 20000)
+        return [(path[i] % w, path[i] // w) for i in range(n)][::-1] or None
 
     def commit(self, net, path):
         # path: start(stub end of new terminal) ... target(existing tree cell)
@@ -346,6 +408,8 @@ def main(outdir):
             net_blocks.setdefault(net, set()).add(bi)
     stats = dict(wired=0, fallback=0)
     pwr_n = [0]
+    ALL = Router(0, 0, 0, 0)      # whole sheet: every block's wires and obstacles, for the wires between blocks
+    groups, all_labels = {}, []   # net -> one set of wire cells per block
 
     col_w, col_y = 560.0, [30.0, 30.0]
     for bi, (title, _) in enumerate(BLOCKS):
@@ -354,8 +418,8 @@ def main(outdir):
         parts = [Part(c, sym_of(c["lib_id"]), external) for c in comps]
         bw, bh = layout_block(parts, int((col_w - 20) / G))
         col = 0 if col_y[0] <= col_y[1] else 1
-        ox, oy = round((20.0 + col * (col_w + 20)) / G), round((col_y[col] + 10) / G)
-        col_y[col] += bh * G + 30
+        ox, oy = round((LEFT + col * (col_w + COL_GAP)) / G), round((col_y[col] + 10) / G)
+        col_y[col] += bh * G + ROW_GAP
         items.append([Sym("text"), title, [Sym("exclude_from_sim"), Sym("no")], [Sym("at"), mmv(ox), mmv(oy - 4), 0],
                       [Sym("effects"), [Sym("font"), [Sym("size"), 2.5, 2.5], [Sym("thickness"), 0.5], [Sym("bold"), Sym("yes")]],
                        [Sym("justify"), Sym("left"), Sym("bottom")]], [Sym("uuid"), uid("title", bi)]])
@@ -418,7 +482,7 @@ def main(outdir):
                 for e in es[1:]:
                     a = run[-1]
                     between = [(a[0], k) if axis else (k, a[1]) for k in range(a[axis] + 1, e[axis])]
-                    ok = e[axis] - a[axis] <= 8 and all(R.free_for(c, net) for c in between)
+                    ok = e[axis] - a[axis] <= (8 if axis else RAIL) and all(R.free_for(c, net) for c in between)
                     if ok:
                         run.append(e)
                     else:
@@ -454,30 +518,88 @@ def main(outdir):
             labels.append((net, first[0][-1], first[1]))   # every signal net carries its name once per block
             for cells, d in failed:
                 labels.append((net, cells[-1], d))
-        # emit wires + junctions
-        keep = set(R.pin_cells) | {cell for _, cell, _ in labels}
+        # hand the finished block over to the sheet-level router
+        ALL.hard |= R.hard
+        ALL.occ.update(R.occ)
+        ALL.special |= R.special
+        ALL.pin_cells |= R.pin_cells
         for net, es in R.edges.items():
-            es = trim(es, keep)
-            segs, juncs = segments(es, R.special)
-            for a, b in segs:
-                items.append([Sym("wire"), [Sym("pts"), [Sym("xy"), mmv(a[0]), mmv(a[1])], [Sym("xy"), mmv(b[0]), mmv(b[1])]],
-                              [Sym("stroke"), [Sym("width"), 0], [Sym("type"), Sym("default")]],
-                              [Sym("uuid"), uid("w", net, a, b)]])
-            for j in juncs:
-                items.append([Sym("junction"), [Sym("at"), mmv(j[0]), mmv(j[1])], [Sym("diameter"), 0],
-                              [Sym("color"), 0, 0, 0, 0], [Sym("uuid"), uid("j", net, j)]])
-        for net, cell, d in labels:
-            ang = {(1, 0): 0, (-1, 0): 180, (0, -1): 90, (0, 1): 270}[d]
-            just = [Sym("justify"), Sym("left" if ang in (0, 90) else "right"), Sym("bottom")]
-            items.append([Sym("label"), net, [Sym("at"), mmv(cell[0]), mmv(cell[1]), ang], [Sym("effects"), FONT, just],
-                          [Sym("uuid"), uid("lbl", net, cell)]])
+            ALL.edges.setdefault(net, set()).update(es)
+        for net, cells in R.tree.items():
+            groups.setdefault(net, []).append(set(cells))
+        all_labels += labels
+        for x in range(ox - 4, ox + bw + 5):                   # prefer the channels to crossing a block
+            for y in range(oy - 8, oy + bh + 5):
+                ALL.soft[(x, y)] = ALL.soft.get((x, y), 0) + 1
+        for x in range(ox - 1, ox + int(len(title) * 2.6 / G) + 2):
+            for y in range(oy - 7, oy - 3):
+                ALL.hard.add((x, y))
+        for net, cell, d in labels:                            # keep names readable
+            for k in range(1, label_cells(net) + 1):
+                for s in (0, -1):
+                    c = (cell[0] + d[0] * k + (s if d[1] else 0), cell[1] + d[1] * k + (s if d[0] else 0))
+                    ALL.soft[c] = ALL.soft.get(c, 0) + 6
+        for p in parts:
+            px, py = ox + p.x, oy + p.y
+            if p.narrow:
+                x0, ym = px + p.body[2] + 2, py + (p.body[1] + p.body[3]) // 2
+                n = label_cells(max(p.c["ref"], p.c["value"], key=len))
+                txt = [(x, y) for x in range(x0, x0 + n) for y in range(ym - 2, ym + 3)]
+            else:
+                yt = py + (p.ext[1] + 1 if any(q["dy"] < 0 for q in p.pins) else p.body[1] - 2)
+                n = label_cells(p.c["ref"] + "    " + p.c["value"])
+                txt = [(x, y) for x in range(px + p.body[0], px + p.body[0] + n) for y in (yt - 1, yt, yt + 1)]
+            for c in txt:
+                ALL.soft[c] = ALL.soft.get(c, 0) + 6
         # symbols
         for p in parts:
             emit_symbol(items, p, ox + p.x, oy + p.y, uuids)
 
+    # signals that continue in another block: real wires through the channels
+    ALL.b = (12, 12, round((2 * col_w + COL_GAP + LEFT + 5) / G), round(max(col_y) / G) - 14)
+    todo = [n for n, gs in groups.items() if len(gs) > 1]
+
+    def dist(a, b):
+        return min(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p in sorted(a)[::4] for q in sorted(b)[::4])
+
+    open_nets, joined = [], 0
+    for net in sorted(todo, key=lambda n: (dist(*groups[n][:2]), n)):
+        gs = groups[net]
+        base, rest = gs[0], gs[1:]
+        while rest:
+            rest.sort(key=lambda g: dist(base, g))
+            path = ALL.join(net, rest[0], base)
+            if path is None:
+                open_nets.append(net)
+                rest.pop(0)
+                continue
+            ALL.special.add(path[0])
+            ALL.commit(net, path)
+            base = base | rest.pop(0) | set(path)
+            joined += 1
+    print(f"wires between blocks: {joined}, still joined by label only: {open_nets}")
+
+    # emit wires + junctions
+    keep = set(ALL.pin_cells) | {cell for _, cell, _ in all_labels}
+    for net, es in ALL.edges.items():
+        es = trim(es, keep)
+        segs, juncs = segments(es, ALL.special)
+        for a, b in segs:
+            items.append([Sym("wire"), [Sym("pts"), [Sym("xy"), mmv(a[0]), mmv(a[1])], [Sym("xy"), mmv(b[0]), mmv(b[1])]],
+                          [Sym("stroke"), [Sym("width"), 0], [Sym("type"), Sym("default")]],
+                          [Sym("uuid"), uid("w", net, a, b)]])
+        for j in juncs:
+            items.append([Sym("junction"), [Sym("at"), mmv(j[0]), mmv(j[1])], [Sym("diameter"), 0],
+                          [Sym("color"), 0, 0, 0, 0], [Sym("uuid"), uid("j", net, j)]])
+    for net, cell, d in all_labels:
+        ang = {(1, 0): 0, (-1, 0): 180, (0, -1): 90, (0, 1): 270}[d]
+        just = [Sym("justify"), Sym("left" if ang in (0, 90) else "right"), Sym("bottom")]
+        items.append([Sym("label"), net, [Sym("at"), mmv(cell[0]), mmv(cell[1]), ang], [Sym("effects"), FONT, just],
+                      [Sym("uuid"), uid("lbl", net, cell)]])
+
     # power flags
     oy = round(max(col_y) / G)
-    ox = round(20 / G)
+    ox = round(LEFT / G)
     items.append([Sym("text"), "POWER FLAGS (mark rails driven through passives / connectors, for ERC)",
                   [Sym("exclude_from_sim"), Sym("no")], [Sym("at"), mmv(ox), mmv(oy - 4), 0],
                   [Sym("effects"), [Sym("font"), [Sym("size"), 2.5, 2.5], [Sym("bold"), Sym("yes")]],
@@ -496,7 +618,7 @@ def main(outdir):
         ref = f"#FLG{i + 1:02d}"
         items.append(instance("power:PWR_FLAG", ref, "PWR_FLAG", "", "", (mmv(x), mmv(fy)), a,
                               fsym, uuids, hide_ref=True, bom=False))
-    page_w = 2 * col_w + 40
+    page_w = 2 * col_w + COL_GAP + LEFT + 20
     page_h = max(col_y) + 40
     sch = [Sym("kicad_sch"), [Sym("version"), 20231120], [Sym("generator"), "eeschema"],
            [Sym("generator_version"), "8.0"], [Sym("uuid"), ROOT_UUID],
